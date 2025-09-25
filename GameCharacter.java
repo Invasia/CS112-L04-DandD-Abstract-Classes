@@ -1,6 +1,12 @@
 /**
  * GameCharacter.java - Represents a character in a D&D style game
  * 
+ * Class Invariants:
+ * - all int values must be >= 0
+ * - name must be present (not null or length of 0)
+ * - class/alignment have to be part of allowed values (limited to classes from players handbook)
+ * - weapon1 must exist, weapon2 can be null (means if we try to interact with weapon2 it might be null)
+ * 
  * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
  */
@@ -22,10 +28,10 @@
 * - weapon2 : Weapon
 * -------------------------------------------------------
 * + GameCharacter()
-* + GameCharacter(name : String, characterClass : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Wepaon, weapon2 : Weapon)
+* + GameCharacter(name : String, classType : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Wepaon, weapon2 : Weapon)
 * + GameCharacter(GameCharacter)
 * + setName(name : String) : boolean
-* + setCharacterClass(class : String) : boolean
+* + setClassType(classType : String) : boolean
 * + setAlignment(alignment : String) : boolean
 * + setGold(gold : int) : boolean
 * + setExpPoints(expPoints : int) : boolean
@@ -33,9 +39,9 @@
 * + setArmorClass(armorClass : int) : boolean
 * + setWeapon1(weapon1 : Weapon) : boolean
 * + setWeapon2(weapon2 : Weapon) : boolean
-* + setAll(name : String, characterClass : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Wepaon, weapon2 : Weapon) : boolean
+* + setAll(name : String, classType : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Weapon, weapon2 : Weapon) : boolean
 * + getName() : String
-* + getCharacterClass() : String
+* + getClassType() : String
 * + getAlignment() : String
 * + getGold() : int
 * + getExpPoints() : int
@@ -50,19 +56,29 @@
 * -------------------------------------------------------
 */
 
-public abstract class GameCharacter {
+
+// Write code normally then make it abstract; create the concrete parts
+public class GameCharacter {
     /********** CONSTANTS *********/
     public static final String DEFAULT_NAME = "Unnamed Adventurer";
-    public static final String DEFAULT_CHARACTER_CLASS = "Commoner";
+    public static final String DEFAULT_CLASS_TYPE = "Commoner";
     public static final String DEFAULT_ALIGNMENT = "Neutral";
-    public static final int DEFAULT_GOLD = 0;
+    public static final int DEFAULT_GOLD = 100;
     public static final int DEFAULT_EXP_POINTS = 0;
     public static final int DEFAULT_HIT_POINTS = 10;
     public static final int DEFAULT_ARMOR_CLASS = 10;
+    public static final Weapon DEFAULT_WEAPON_1 = new Weapon();
+    public static final Weapon DEFAULT_WEAPON_2 = null;
+
+    public static final String[] VALID_CLASSES = { "Barbarian", "Bard", "Cleric", "Druid", "Fighter", "Monk",
+                                                   "Paladin", "Ranger", "Rogue", "Sorcerer", "Warlock", "Wizard"};
+    public static final String[] VALID_ALIGNMENTS = { "Lawful Good", "Neutral Good", "Chaotic Good",
+                                                      "Lawful Neutral", "Neutral", "Chaotic Neutral",
+                                                      "Lawful Evil", "Neutral Evil", "Chaotic Evil"};
 
     /********** INSTANCE VARIABLES **********/
     private String name;
-    private String characterClass;
+    private String classType;
     private String alignment;
     private int gold;
     private int expPoints;
@@ -79,7 +95,8 @@ public abstract class GameCharacter {
         //Next two lines are for derived classes, DELETE LATER
         //super(); //step 1: set old data
         //this.setNumPasses(DEFAULT_NUM_PASSES); //step 2: set new data
-        this(DEFAULT_NAME, DEFAULT_CHARACTER_CLASS, DEFAULT_ALIGNMENT, DEFAULT_GOLD, DEFAULT_EXP_POINTS, DEFAULT_HIT_POINTS, DEFAULT_ARMOR_CLASS);
+        this(DEFAULT_NAME, DEFAULT_CLASS_TYPE, DEFAULT_ALIGNMENT, DEFAULT_GOLD,
+             DEFAULT_EXP_POINTS, DEFAULT_HIT_POINTS, DEFAULT_ARMOR_CLASS, DEFAULT_WEAPON_1, DEFAULT_WEAPON_2);
 
     }
 
@@ -88,8 +105,8 @@ public abstract class GameCharacter {
      * 
      * @param name 
      */
-    public GameCharacter(String name, String characterClass, String alignment, 
-                         int gold, int expPotints, int hitPoints, int armorClases, 
+    public GameCharacter(String name, String classType, String alignment, 
+                         int gold, int expPoints, int hitPoints, int armorClass, 
                          Weapon weapon1, Weapon weapon2) {
         /*super(name, ounces, price, brewTemp); //step 1: set old data
         if (!this.setNumPasses(numPasses)) { //step 2: set new data
@@ -97,7 +114,7 @@ public abstract class GameCharacter {
             System.exit(0);
         }*/
 
-        if (!this.setAll(name, characterClass, alignment, gold, hitPoints, hitPoints, armorClases, weapon1, weapon2)) {
+        if (!this.setAll(name, classType, alignment, gold, hitPoints, hitPoints, armorClass, weapon1, weapon2)) {
             System.out.println("ERROR: Bad data given to full GameCharacter constructor");
             System.exit(0);
         }
@@ -111,7 +128,7 @@ public abstract class GameCharacter {
      */
     public GameCharacter(GameCharacter original) {
         if (original != null) {
-            this.setAll(original.name, original.characterClass, original.alignment, original.gold,
+            this.setAll(original.name, original.classType, original.alignment, original.gold,
                     original.expPoints, original.hitPoints, original.armorClass,
                     original.weapon1, original.weapon2);
         } else {
@@ -123,56 +140,91 @@ public abstract class GameCharacter {
     /********** SETTERS / MUTATORS **********/
 
     public boolean setName(String name) {
-        //TODO
+        if (name != null && name.length() > 0) { 
+            this.name = name;
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    public boolean setCharacterClass(String characterClass) {
-        //TODO
+    public boolean setClassType(String classType) {
+        if (GameCharacter.isInArray(VALID_CLASSES, classType)) {
+            this.classType = classType;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean setAlignment(String alignment) {
-        //TODO
+        if (GameCharacter.isInArray(VALID_ALIGNMENTS, classType)) {
+            this.alignment = alignment;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean setGold(int gold) {
-        //TODO
+        if (gold >= 0) {
+            this.gold = gold;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean setExpPoints(int expPoints) {
-        //TODO
+        if (expPoints >= 0) {
+            this.expPoints = expPoints;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean setHitPoints(int hitPoints) {
-        //TODO
+        if (hitPoints >= 0) {
+            this.hitPoints = hitPoints;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean setArmorClass(int armorClass) {
-        //TODO
+        if (armorClass >= 0) {
+            this.armorClass = armorClass;
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    public boolean setWeapon1(Weapon weapon1) {
-        if (weapon1 == null) {
-            return false;
-        } else {
+    public boolean setWeapon1(Weapon weapon1) { //in the arguments, our instance variable is a class type so we must deep copy
+        if (weapon1 != null) { //we said weapo1 cannot be null
             this.weapon1 = new Weapon(weapon1);
             return true;
+        } else {
+            return false;
         }
     }
 
     public boolean setWeapon2(Weapon weapon2) {
         if (weapon2 == null) {
-            return false;
-        } else {
+            this.weapon2 = null;
+        } else { //if it's not null then we deep copy bc that means there IS data
             this.weapon2 = new Weapon(weapon2);
-            return true;
         }
+        return true;
     }
 
     /**
      * Sets all valid instance variables
      * 
      * @param name
-     * @param characterClass
+     * @param classType
      * @param alignment
      * @param gold
      * @param expPoints
@@ -183,10 +235,10 @@ public abstract class GameCharacter {
      * 
      * @return boolean true if all nine parameters are valid
      */
-    public boolean setAll(String name, String characterClass, String alignment, 
+    public boolean setAll(String name, String classType, String alignment, 
                           int gold, int expPoints, int hitPoints, int armorClass, 
                           Weapon weapon1, Weapon weapon2) {
-        return this.setName(name) && this.setCharacterClass(characterClass) && this.setAlignment(alignment) &&
+        return this.setName(name) && this.setClassType(classType) && this.setAlignment(alignment) &&
         this.setGold(gold) && this.setExpPoints(expPoints) && this.setHitPoints(hitPoints) &&
         this.setArmorClass(armorClass) && this.setWeapon1(weapon1) && this.setWeapon2(weapon2);
         
@@ -198,8 +250,8 @@ public abstract class GameCharacter {
         return this.name;
     }
 
-    public String getCharacterClass() {
-        return this.characterClass;
+    public String getClassType() {
+        return this.classType;
     }
 
     public String getAlignment() {
@@ -228,6 +280,7 @@ public abstract class GameCharacter {
 
     public Weapon getWeapon2() {
         return new Weapon(this.weapon2);
+    }
 
     /********** OTHER REQUIRED METHODS **********/
     /**
@@ -237,10 +290,14 @@ public abstract class GameCharacter {
       */
     @Override
     public String toString() {
+        String weapons = "Equipped = {" + this.weapon1 + "}";
+        if (this.weapon2 != null) {
+            weapons += "+ {" + this.weapon2 + "}";
+        }
         return String.format(
-                "GameCharacter: %s, %s, %s, %d gold, %d exp points, %d hit points, %d armor class, Weapon 1: %s, Weapon 2: %s",
-                this.name, this.characterClass, this.alignment, this.gold, this.expPoints,
-                this.hitPoints, this.armorClass, this.weapon1, this.weapon2);
+                "GameCharacter: %s, %s, %s, %d gold, %d exp points, %d hit points, %d armor class%n\t%s",
+                this.name, this.classType, this.alignment, this.gold, this.expPoints,
+                this.hitPoints, this.armorClass, weapons);
     }
 
     public boolean equals(Object other) {
@@ -248,5 +305,21 @@ public abstract class GameCharacter {
     }
 
     /********** HELPER METHODS **********/
+    //we make this method private because it has nothing to do with GameCharacter; potentially this could have been in a Utility.belt
+    private static boolean isInArray(String[] values, String value) { //recall: this is static bc we don't have to create an object for it
+        if (values == null || value == null) { //checking if array is null or if the string value is null
+            return false; //if either one is null then there's nothing to do or check so we return false
+        }
+
+        //from this point, compiler knows our array exists; proceed below
+        int location = 0;
+        boolean isPresent = false; //false bc we haven't found it yet; barely started looking
+
+        while (!isPresent && location < values.length) {
+            isPresent = values[location].equals(value);
+            location++;
+        }
+        return isPresent;
+    }
 
 }
