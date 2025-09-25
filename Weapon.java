@@ -1,7 +1,9 @@
 /**
- * Weapon.java - Represents one yerba mate drink, containing all data from Tea and 
- * number of passes (represents the number of people that have drank from the same gourd 
- * when sharing a mate in the traditional customs.)
+ * Weapon.java - Weapon class representing a weapon in a D&D style game
+ * 
+ * Class Invariant:
+ * - name must be present (not null or length of 0)
+ * - weapon stats >= 0
  * 
  * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
@@ -11,7 +13,7 @@
 * UML CLASS DIAGRAM:
 * 
 * -------------------------------------------------------
-* Weapon FIXME
+* Weapon
 * -------------------------------------------------------
 * - name : String
 * - damage : int
@@ -41,6 +43,8 @@ public class Weapon {
     public static final int DEFAULT_DAMAGE = 3;
     public static final int DEFAULT_RANGE = 1;
     public static final int DEFAULT_ATTACK_BONUS = 0;
+
+    //Remember we can also shorten it to: public static final int DEFAULT_DAMAGE = 3, DEFAULT_RANGE = 1, DEFAULT_ATTACK_BONUS = 0;
     
 
     /********** INSTANCE VARIABLES **********/
@@ -48,6 +52,8 @@ public class Weapon {
     private int damage;
     private int range;
     private int attackBonus;
+
+    //We can also shorten it to: private int damage, range, attackBonus;
 
     /********** CONSTRUCTORS **********/
     /**
@@ -60,7 +66,10 @@ public class Weapon {
     /**
      * Full constructor with error handling (shuts down on invalid data)
      * 
-     * @param name 
+     * @param name          name of the weapon
+     * @param damage        the amount of damage the weapon inflicts
+     * @param range         the effective range of the weapon (in game units)
+     * @param attackBonus   bonus added to attack rolls with this weapon
      */
     public Weapon(String name, int damage, int range, int attackBonus) {
         if (!this.setAll(name, damage, range, attackBonus)) {
@@ -82,33 +91,79 @@ public class Weapon {
     }
 
     /********** SETTERS / MUTATORS **********/
-
+    /**
+     * Set name for weapon object with error checking
+     * 
+     * @param name name of the weapon
+     * @return boolean if a valid String (not null and not empty), false otherwise
+     */
     public boolean setName(String name) {
-        //TODO
+        if (name != null && name.length() != 0) { //"Good data means it's not null and the length is greater than 0"
+            this.name = name;
+            return true;
+        } else {
+            return false;
+        }
     }
 
+    /**
+     * Sets damage amount that the weapon inflicts with error checking
+     * 
+     * @param damage the amount of damage the weapon inflicts
+     * @return boolean true if valid (>=0), false otherwise
+     */
     public boolean setDamage(int damage) {
-        //TODO
+        if (damage >= 0) {
+            this.damage = damage;
+            return true;
+        } else {
+            return false;
+        }
     }
 
+    /**
+     * Sets the range that the weapon can effectively hit a target with error checking
+     * 
+     * @param range the effective range of the weapon (in game units)
+     * @return boolean true if valid (>=0), false otherwise
+     */
     public boolean setRange(int range) {
-        //TODO
+        if (range >= 0) {
+            this.range = range;
+            return true;
+        } else {
+            return false;
+        }
     }
 
+    /**
+     * Sets the attack bonus amount that is added to attack rolls with this weapon with error checking
+     * 
+     * @param attackBonus bonus added to attack rolls with this weapon
+     * @return boolean true if valid (>=0), false otherwise
+     */
     public boolean setAttackBonus(int attackBonus) {
-        //TODO
+        if (attackBonus >= 0) {
+            this.attackBonus = attackBonus;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
      * Sets all valid instance variables
      * 
-     * @param 
+     * @param name          name of the weapon
+     * @param damage        the amount of damage the weapon inflicts
+     * @param range         the effective range of the weapon (in game units)
+     * @param attackBonus   bonus added to attack rolls with this weapon
      * 
      * @return boolean true if all four parameters are valid
      */
     public boolean setAll(String name, int damage, int range, int attackBonus) {
         return this.setName(name) && this.setDamage(damage) && this.setRange(range) && this.setAttackBonus(attackBonus);
-        
+    
     }
 
     /********** GETTERS / ACCESSOR METHODS **********/
@@ -136,11 +191,19 @@ public class Weapon {
       */
     @Override
     public String toString() {
-        return String.format("%s (Damage: %d, Range: %d, Attack Bonus: %d)", this.name, this.damage, this.range, this.attackBonus);
+        return String.format("%s (Damage: %d, Range: %d, Attack Bonus: %d)",
+                            this.name, this.damage, this.range, this.attackBonus);
     }
 
     public boolean equals(Object other) {
-        //TODO
+        if (other == null || other instanceof Weapon) { //"if the object doesn't exist or the types don't match then return false"
+            return false;
+        }
+        Weapon otherWeapon = (Weapon) other; //We are downcasting safely here!
+        return this.damage == otherWeapon.damage &&
+               this.range == otherWeapon.range &&
+               this.attackBonus == otherWeapon.attackBonus &&
+               this.name.equals(otherWeapon.name);
     }
 
     /********** HELPER METHODS **********/

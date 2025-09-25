@@ -1,7 +1,5 @@
 /**
- * GameCharacter.java - Represents one yerba mate drink, containing all data from Tea and 
- * number of passes (represents the number of people that have drank from the same gourd 
- * when sharing a mate in the traditional customs.) FIXME
+ * GameCharacter.java - Represents a character in a D&D style game
  * 
  * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
@@ -52,7 +50,7 @@
 * -------------------------------------------------------
 */
 
-public class GameCharacter {
+public abstract class GameCharacter {
     /********** CONSTANTS *********/
     public static final String DEFAULT_NAME = "Unnamed Adventurer";
     public static final String DEFAULT_CHARACTER_CLASS = "Commoner";
@@ -188,9 +186,9 @@ public class GameCharacter {
     public boolean setAll(String name, String characterClass, String alignment, 
                           int gold, int expPoints, int hitPoints, int armorClass, 
                           Weapon weapon1, Weapon weapon2) {
-        return this.setName(name) && this.setClass(class) && this.setAlignment(alignment) &&
+        return this.setName(name) && this.setCharacterClass(characterClass) && this.setAlignment(alignment) &&
         this.setGold(gold) && this.setExpPoints(expPoints) && this.setHitPoints(hitPoints) &&
-        this.setArmorClass(armorClass) && this.setWeapon1(weapon) && this.setWeapon2(weapon);
+        this.setArmorClass(armorClass) && this.setWeapon1(weapon1) && this.setWeapon2(weapon2);
         
     }
 
@@ -228,8 +226,8 @@ public class GameCharacter {
         return new Weapon(this.weapon1);
     }
 
-    public Weapon getWeapon1() {
-        return new Weapon(this.weapon1);
+    public Weapon getWeapon2() {
+        return new Weapon(this.weapon2);
 
     /********** OTHER REQUIRED METHODS **********/
     /**
