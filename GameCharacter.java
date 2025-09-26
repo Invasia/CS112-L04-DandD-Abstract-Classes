@@ -28,7 +28,7 @@
 * - weapon2 : Weapon
 * -------------------------------------------------------
 * + GameCharacter()
-* + GameCharacter(name : String, classType : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Wepaon, weapon2 : Weapon)
+* + GameCharacter(name : String, classType : String, alignment : String, gold : int, expPoints : int, hitPoints : int, armorClass : int, weapon1 : Weapon, weapon2 : Weapon)
 * + GameCharacter(GameCharacter)
 * + setName(name : String) : boolean
 * + setClassType(classType : String) : boolean
@@ -61,7 +61,7 @@
 public class GameCharacter {
     /********** CONSTANTS *********/
     public static final String DEFAULT_NAME = "Unnamed Adventurer";
-    public static final String DEFAULT_CLASS_TYPE = "Commoner";
+    public static final String DEFAULT_CLASS_TYPE = "Paladin";
     public static final String DEFAULT_ALIGNMENT = "Neutral";
     public static final int DEFAULT_GOLD = 100;
     public static final int DEFAULT_EXP_POINTS = 0;
@@ -114,13 +114,11 @@ public class GameCharacter {
             System.exit(0);
         }*/
 
-        if (!this.setAll(name, classType, alignment, gold, hitPoints, hitPoints, armorClass, weapon1, weapon2)) {
+        if (!this.setAll(name, classType, alignment, gold, expPoints, hitPoints, armorClass, weapon1, weapon2)) {
             System.out.println("ERROR: Bad data given to full GameCharacter constructor");
             System.exit(0);
         }
         
-
-
     }
 
     /**
@@ -129,8 +127,8 @@ public class GameCharacter {
     public GameCharacter(GameCharacter original) {
         if (original != null) {
             this.setAll(original.name, original.classType, original.alignment, original.gold,
-                    original.expPoints, original.hitPoints, original.armorClass,
-                    original.weapon1, original.weapon2);
+                        original.expPoints, original.hitPoints, original.armorClass,
+                        original.weapon1, original.weapon2);
         } else {
             System.out.println("ERROR: null data given to copy GameCharacter constructor");
             System.exit(0);
@@ -158,7 +156,7 @@ public class GameCharacter {
     }
 
     public boolean setAlignment(String alignment) {
-        if (GameCharacter.isInArray(VALID_ALIGNMENTS, classType)) {
+        if (GameCharacter.isInArray(VALID_ALIGNMENTS, alignment)) {
             this.alignment = alignment;
             return true;
         } else {
@@ -203,7 +201,7 @@ public class GameCharacter {
     }
 
     public boolean setWeapon1(Weapon weapon1) { //in the arguments, our instance variable is a class type so we must deep copy
-        if (weapon1 != null) { //we said weapo1 cannot be null
+        if (weapon1 != null) { //we said weapon1 cannot be null
             this.weapon1 = new Weapon(weapon1);
             return true;
         } else {
@@ -279,7 +277,11 @@ public class GameCharacter {
     }
 
     public Weapon getWeapon2() {
-        return new Weapon(this.weapon2);
+        if (this.weapon2 == null) {
+            return null;
+        } else {
+            return new Weapon(this.weapon2);
+        }
     }
 
     /********** OTHER REQUIRED METHODS **********/
@@ -301,7 +303,17 @@ public class GameCharacter {
     }
 
     public boolean equals(Object other) {
-        //TODO
+        if (other == null || !(other instanceof GameCharacter)) { //checking if the object is null or not an instanceof character
+            return false; //thus if it's not, the character doesn't exist, and it should return false
+        }
+        GameCharacter otherCharacter = (GameCharacter) other;
+        boolean secondWeaponsEqual = (this.weapon2 == null && otherCharacter.weapon2 == null) ||
+                                      this.weapon2.equals(otherCharacter.weapon2); //by typecasting here we are able to address the other object's weapons, name, gold, aligntment, etc.
+        return this.name.equals(otherCharacter.name) && this.classType.equals(otherCharacter.classType) &&
+               this.alignment.equals(otherCharacter.alignment) && this.gold == otherCharacter.gold &&
+               this.expPoints == otherCharacter.expPoints && this.hitPoints == otherCharacter.hitPoints &&
+               this.armorClass == otherCharacter.armorClass && this.weapon1.equals(otherCharacter.weapon1) &&
+               secondWeaponsEqual;
     }
 
     /********** HELPER METHODS **********/
@@ -315,11 +327,18 @@ public class GameCharacter {
         int location = 0;
         boolean isPresent = false; //false bc we haven't found it yet; barely started looking
 
-        while (!isPresent && location < values.length) {
-            isPresent = values[location].equals(value);
+        while (!isPresent && location < values.length) { //while not found & haven't reached the end of array
+            isPresent = values[location].equalsIgnoreCase(value); //checking here if the location we're currently at which is 0, is it equal to the string value we're given
             location++;
         }
         return isPresent;
     }
+
+    /********** ABSTRACT METHODS **********/
+    //Remember, a class can be made abstract only if it has abstract methods
+    //We tell compiler that whoever inherits these methods that (the derived classes) must create the method body for it
+    //public abstract void assist(GameCharacter other);
+    //public abstract boolean attack(GameCharacter other);
+
 
 }
