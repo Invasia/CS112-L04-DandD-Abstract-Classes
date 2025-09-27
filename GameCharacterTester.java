@@ -7,15 +7,15 @@ public class GameCharacterTester {
         // Always make sure you have toString(), full constructor (and default constructor), and setAll() implemented
 
         //The second we turn GameCharcter into an abstract class, this error will be thrown. We can build constructors in an abstract class but we cannot call them
-        GameCharacter goodTest1 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 80, 100,
-                                                    new Weapon("Killer Boxing Gloves", 80, 10, 6), null);
-        /*GameCharacter goodTest2 = new GameCharacter("Pootis Spencer", "baRbariAn", "Chaotic GOOd", 20000, 1000, 80, 100,
+        /*GameCharacter goodTest1 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 300, 100,
                                                     new Weapon("Killer Boxing Gloves", 80, 10, 6), null);*/
-        /*GameCharacter badTest1 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 80, -100,
+        /*GameCharacter goodTest2 = new GameCharacter("Pootis Spencer", "baRbariAn", "Chaotic GOOd", 20000, 1000, 300, 100,
                                                     new Weapon("Killer Boxing Gloves", 80, 10, 6), null);*/
-        /*GameCharacter badTest2 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 80, 100,
+        /*GameCharacter badTest1 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 300, -100,
+                                                    new Weapon("Killer Boxing Gloves", 80, 10, 6), null);*/
+        /*GameCharacter badTest2 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 300, 100,
                                                     new Weapon(null, 80, 10, 6), null);*/
-        /*GameCharacter badTest3 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 80, 100,
+        /*GameCharacter badTest3 = new GameCharacter("Pootis Spencer", "Barbarian", "Chaotic Good", 20000, 1000, 300, 100,
                                                     null, null);*/
 
         //System.out.println(goodTest2);
@@ -52,7 +52,7 @@ public class GameCharacterTester {
 
         /******* setAll() TEST *******/
         /*System.out.println("Before setAll: " + goodTest1);
-        boolean result = goodTest1.setAll("Pootis Spencer", "baRbariAn", "Chaotic GOOd", 20000, 1000, 80, 100,
+        boolean result = goodTest1.setAll("Pootis Spencer", "baRbariAn", "Chaotic GOOd", 20000, 1000, 300, 100,
                                           new Weapon("Killer Boxing Gloves", 80, 10, 6), null);
         
         System.out.println("setAll returned: " + result);

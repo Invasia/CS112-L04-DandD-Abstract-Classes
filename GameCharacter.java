@@ -7,6 +7,7 @@
  * - class/alignment have to be part of allowed values (limited to classes from players handbook)
  * - weapon1 must exist, weapon2 can be null (means if we try to interact with weapon2 it might be null)
  * 
+ * @author Nery Chapeton-Lamas <nery@miracosta.edu>
  * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
  */
@@ -15,7 +16,7 @@
 * UML CLASS DIAGRAM:
 * 
 * -------------------------------------------------------
-* GameCharacter
+* GameCharacter {abstract}
 * -------------------------------------------------------
 * - name : String
 * - class : String
@@ -51,21 +52,21 @@
 * + getWeapon2() : Weapon
 * + toString() : String
 * + equals(other : Object) : boolean
-* + assist(GameCharacter) : void
-* + attack(GameCharacter) : boolean
+* + assist(GameCharacter) : void {abstract}
+* + attack(GameCharacter) : boolean {abstract}
 * -------------------------------------------------------
 */
 
 
 // Write code normally then make it abstract; create the concrete parts
-public class GameCharacter {
+public abstract class GameCharacter {
     /********** CONSTANTS *********/
     public static final String DEFAULT_NAME = "Unnamed Adventurer";
     public static final String DEFAULT_CLASS_TYPE = "Paladin";
     public static final String DEFAULT_ALIGNMENT = "Neutral";
     public static final int DEFAULT_GOLD = 100;
     public static final int DEFAULT_EXP_POINTS = 0;
-    public static final int DEFAULT_HIT_POINTS = 10;
+    public static final int DEFAULT_HIT_POINTS = 200;
     public static final int DEFAULT_ARMOR_CLASS = 10;
     public static final Weapon DEFAULT_WEAPON_1 = new Weapon();
     public static final Weapon DEFAULT_WEAPON_2 = null;
@@ -92,9 +93,6 @@ public class GameCharacter {
      * Default constructor using constant variable default values
      */
     public GameCharacter() {
-        //Next two lines are for derived classes, DELETE LATER
-        //super(); //step 1: set old data
-        //this.setNumPasses(DEFAULT_NUM_PASSES); //step 2: set new data
         this(DEFAULT_NAME, DEFAULT_CLASS_TYPE, DEFAULT_ALIGNMENT, DEFAULT_GOLD,
              DEFAULT_EXP_POINTS, DEFAULT_HIT_POINTS, DEFAULT_ARMOR_CLASS, DEFAULT_WEAPON_1, DEFAULT_WEAPON_2);
 
@@ -103,16 +101,20 @@ public class GameCharacter {
     /**
      * Full constructor with error handling (shuts down on invalid data)
      * 
-     * @param name 
+     * @param name
+     * @param classType
+     * @param alignment
+     * @param gold
+     * @param expPoints
+     * @param hitPoints
+     * @param armorClass
+     * @param weapon1
+     * @param weapon2
+     *  
      */
     public GameCharacter(String name, String classType, String alignment, 
                          int gold, int expPoints, int hitPoints, int armorClass, 
                          Weapon weapon1, Weapon weapon2) {
-        /*super(name, ounces, price, brewTemp); //step 1: set old data
-        if (!this.setNumPasses(numPasses)) { //step 2: set new data
-            System.out.println("ERROR: Bad data given to full YerbaMate constructor");
-            System.exit(0);
-        }*/
 
         if (!this.setAll(name, classType, alignment, gold, expPoints, hitPoints, armorClass, weapon1, weapon2)) {
             System.out.println("ERROR: Bad data given to full GameCharacter constructor");
@@ -337,8 +339,8 @@ public class GameCharacter {
     /********** ABSTRACT METHODS **********/
     //Remember, a class can be made abstract only if it has abstract methods
     //We tell compiler that whoever inherits these methods that (the derived classes) must create the method body for it
-    //public abstract void assist(GameCharacter other);
-    //public abstract boolean attack(GameCharacter other);
+    public abstract void assist(GameCharacter other);
+    public abstract boolean attack(GameCharacter other);
 
 
 }
