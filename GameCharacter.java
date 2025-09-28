@@ -336,6 +336,38 @@ public abstract class GameCharacter {
         return isPresent;
     }
 
+    public String toAscii() {
+        final String BAR = "────────────────────────────────────────",
+            DIVIDER = "├" + BAR + "┤";
+        final int BAR_LENGTH = BAR.length();
+
+            String identity = this.name + " (" + this.getClass().getCanonicalName() + " / " + this.classType + ")";
+            String hp = "HP: " + this.hitPoints,
+                   xp = "XP: " + this.expPoints,
+                   armor = "AC: " + this.armorClass, 
+                   gold = String.format("%,dG", this.gold);
+            int identityCenterWidth = (identity.length() + BAR_LENGTH) / 2;
+            int alignmentCenterWidth = (this.alignment.length() + BAR_LENGTH) / 2;
+            int specWidth = BAR.length() / 4;
+
+            //top of box with name, race, class and alignment
+            String ascii = "┌" + BAR + "┐\n";
+            ascii += String.format("│%" + identityCenterWidth + "s%" + (BAR_LENGTH - identityCenterWidth) + "s│%n", identity, ""); //center identity in ascii box
+            ascii += String.format("│%" + alignmentCenterWidth + "s%" + (BAR_LENGTH - alignmentCenterWidth) + "s│%n", this.alignment, ""); //center alignment in ascii box
+            ascii += DIVIDER + "\n";
+
+            //add on each of the stats on same row (note -2-1 bc of extra space added after)
+            ascii += String.format("│ %-" + (specWidth-2) + "s", hp);
+            ascii += String.format("│ %-" + (specWidth-2) + "s", xp);
+            ascii += String.format("│ %-" + (specWidth-2) + "s", armor);
+            ascii += String.format("│ %" + (specWidth-2) + "s │\n", gold);
+
+            //bottom of box
+            ascii += "└" + BAR + "┘";
+
+            return ascii;
+    }
+
     /********** ABSTRACT METHODS **********/
     //Remember, a class can be made abstract only if it has abstract methods
     //We tell compiler that whoever inherits these methods that (the derived classes) must create the method body for it
